@@ -85,7 +85,7 @@
             border-color: color-mix(in srgb, var(--ink) 25%, transparent);
         }
         .mode-link {
-            min-width: 104px;
+            min-width: 88px;
             padding: 8px 12px;
             border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
             color: var(--ink);
@@ -142,6 +142,7 @@
             <div id="mode-switcher" class="mt-3 flex items-center justify-center gap-2" aria-label="切换网站模式">
                 <a class="mode-link active" href="index.html" aria-current="page">浮世绘模式</a>
                 <a id="shura-mode-link" class="mode-link" href="https://akashuraguitars.github.io/test/">修罗模式</a>
+                <a id="english-mode-link" class="mode-link" href="https://akashuraguitars.github.io/test/detail-en.html">English</a>
             </div>
         </div>
     </div>
@@ -175,7 +176,9 @@
             return `${baseUrl}${page}${location.search}${location.hash}`;
         }
         const shuraModeLink = document.getElementById('shura-mode-link');
+        const englishModeLink = document.getElementById('english-mode-link');
         if (shuraModeLink) shuraModeLink.href = preserveModeLocation(location.hostname === 'localhost' ? 'http://localhost:4177/' : 'https://akashuraguitars.github.io/test/');
+        if (englishModeLink) englishModeLink.href = `https://akashuraguitars.github.io/test/detail-en.html${location.search}${location.hash}`;
 
         async function syncNav() {
             try {
